@@ -14,8 +14,10 @@ end of the link shows the sample data.
 
 ## On the web (Vercel)
 
-This repository deploys to Vercel as a plain static site: no build step, the
-repo root is served as is. Every push to `main` redeploys automatically.
+Live at **https://weightloss-black.vercel.app** (Vercel project
+`luthfan2/weightloss`). It's a plain static site: no build step, the repo root
+is served as is, and `.vercelignore` keeps this README and the local launcher
+out. Every push to `main` redeploys automatically.
 
 On Vercel (or any host other than claude.ai) the site runs in website mode:
 logs, pinned videos and photos stay in the browser you use, the YouTube demos
