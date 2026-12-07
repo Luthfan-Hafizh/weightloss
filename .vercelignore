@@ -4,3 +4,4 @@
 .vercel
 README.md
 Start tracker.bat
+.env*
