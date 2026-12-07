@@ -1,0 +1,6 @@
+# Only the site itself goes to Vercel
+.claude
+.git
+.vercel
+README.md
+Start tracker.bat
