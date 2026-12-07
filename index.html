@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Phase 1 — 87.5 → 80</title>
+  <meta name="theme-color" content="#0b0b0a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0a'/%3E%3Cpath d='M14 44 L30 28 L38 36 L50 20' stroke='%23ff5b1f' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip" href="#today">Skip to today</a>
+  <div class="grain" aria-hidden="true"></div>
+  <div id="demo-ribbon" class="demo-ribbon" hidden></div>
+
+  <!-- ───────────── Nav ───────────── -->
+  <header class="nav" id="nav">
+    <a class="nav-brand" href="#top" aria-label="Back to top">
+      <span class="nav-mark" aria-hidden="true">P1</span>
+      <span class="nav-brand-text">87.5<span class="arrow">→</span>80</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#today" data-short="Today"><span>Today</span></a>
+      <a href="#log" data-short="Log"><span>Log</span></a>
+      <a href="#progress" data-short="Progress"><span>Progress</span></a>
+      <a href="#checkpoints" data-short="Goals"><span>Checkpoints</span></a>
+      <a href="#program" data-short="Plan"><span>Program</span></a>
+      <a href="#form" data-short="Form"><span>Form &amp; timer</span></a>
+      <a href="#food" data-short="Food"><span>Food</span></a>
+    </nav>
+    <span class="nav-chip mono" id="nav-chip">—</span>
+  </header>
+
+  <main id="top">
+    <!-- ───────────── Hero ───────────── -->
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow mono reveal" id="hero-eyebrow">Phase 01 / 03 — 9 Dec 2026 → 28 Feb 2027</p>
+      <h1 class="hero-title reveal" id="hero-title" aria-label="87.5 to 80 kilograms">
+        <span class="ht-from">87.5</span><span class="ht-arrow" aria-hidden="true">→</span><span class="ht-to">80</span><span class="ht-unit">kg</span>
+      </h1>
+      <p class="hero-sub reveal">Two sessions a day — training, food, water and rest, every day. First of three phases toward 70&nbsp;kg.</p>
+
+      <div class="hero-stats reveal" id="hero-stats"></div>
+
+      <div class="rail reveal" id="hero-rail" aria-hidden="true"></div>
+    </section>
+
+    <!-- ───────────── Marquee ───────────── -->
+    <div class="marquee" aria-label="One page to remember">
+      <div class="marquee-track" id="marquee"></div>
+    </div>
+
+    <!-- ───────────── 01 Today ───────────── -->
+    <section class="section" id="today" aria-labelledby="today-title">
+      <header class="sec-head reveal">
+        <span class="sec-num mono">01</span>
+        <h2 class="sec-title" id="today-title">Today</h2>
+        <p class="sec-lede">The day's plan, pulled from the right week of the ladder. Tick things off as you go.</p>
+      </header>
+
+      <div class="daybar reveal">
+        <button class="icon-btn" id="day-prev" aria-label="Previous day">←</button>
+        <div class="daybar-label">
+          <span class="daybar-date" id="day-date">—</span>
+          <span class="daybar-meta mono" id="day-meta">—</span>
+        </div>
+        <button class="icon-btn" id="day-next" aria-label="Next day">→</button>
+        <button class="pill-btn" id="day-today">Jump to today</button>
+      </div>
+
+      <div id="day-alerts" class="alerts" aria-live="polite"></div>
+
+      <div class="today-grid">
+        <div class="card reveal" id="today-timeline-card">
+          <div class="card-head"><h3>Timeline</h3><span class="mono muted" id="tl-count"></span></div>
+          <ol class="timeline" id="timeline"></ol>
+        </div>
+        <div class="today-sessions" id="today-sessions"></div>
+        <aside class="card reveal" id="today-targets"></aside>
+      </div>
+    </section>
+
+    <!-- ───────────── 02 Log ───────────── -->
+    <section class="section" id="log" aria-labelledby="log-title">
+      <header class="sec-head reveal">
+        <span class="sec-num mono">02</span>
+        <h2 class="sec-title" id="log-title">Daily log</h2>
+        <p class="sec-lede">Everything saves as you type, on this device. The report below is the "what to send me each day" message, ready to copy.</p>
+      </header>
+
+      <div class="log-grid">
+        <form class="card log-form reveal" id="log-form" autocomplete="off" onsubmit="return false">
+          <div class="card-head">
+            <h3>Entry for <span id="log-date-label">—</span></h3>
+            <label class="date-field"><span class="sr">Log date</span><input type="date" id="log-date" /></label>
+          </div>
+
+          <div class="field-row two">
+            <label class="field">
+              <span class="field-label">Weight <em>kg</em></span>
+              <input type="number" inputmode="decimal" step="0.1" min="40" max="200" id="f-weight" placeholder="Sunday, before eating" />
+            </label>
+            <label class="field">
+              <span class="field-label">Waist at navel <em>cm</em></span>
+              <input type="number" inputmode="decimal" step="0.1" min="40" max="200" id="f-waist" placeholder="Shoelace method" />
+            </label>
+          </div>
+
+          <div class="field">
+            <span class="field-label">Water <em id="water-target">of 4 L</em></span>
+            <div class="stepper big">
+              <button type="button" data-step="water" data-d="-0.25" aria-label="Remove 250 ml">−</button>
+              <output id="f-water" class="stepper-val">0.00 L</output>
+              <button type="button" data-step="water" data-d="0.25" aria-label="Add 250 ml">+</button>
+              <button type="button" class="chip" data-step="water" data-d="0.5">+500 ml</button>
+              <button type="button" class="chip" data-step="water" data-d="1">+1 L</button>
+            </div>
+            <div class="meter"><div class="meter-fill" id="water-meter"></div></div>
+          </div>
+
+          <div class="field">
+            <span class="field-label">Protein palms <em>of 5, over 4 meals</em></span>
+            <div class="stepper">
+              <button type="button" data-step="palms" data-d="-0.5" aria-label="Remove half a palm">−</button>
+              <div class="palms" id="palms-vis" aria-hidden="true"></div>
+              <output id="f-palms" class="stepper-val">0</output>
+              <button type="button" data-step="palms" data-d="0.5" aria-label="Add half a palm">+</button>
+            </div>
+          </div>
+
+          <div class="field-row two">
+            <label class="field">
+              <span class="field-label">Sleep <em>hours, honestly</em></span>
+              <input type="number" inputmode="decimal" step="0.25" min="0" max="14" id="f-sleep" placeholder="e.g. 7.5" />
+            </label>
+            <div class="field">
+              <span class="field-label">Sayur <em>meals with veg</em></span>
+              <div class="seg" role="radiogroup" aria-label="Meals with sayur" id="f-sayur">
+                <button type="button" role="radio" data-v="0">0</button>
+                <button type="button" role="radio" data-v="1">1</button>
+                <button type="button" role="radio" data-v="2">2</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="toggles">
+            <label class="toggle"><input type="checkbox" id="f-ate" /><span>Ate before morning class</span></label>
+            <label class="toggle"><input type="checkbox" id="f-am" /><span id="f-am-label">Morning session done</span></label>
+            <label class="toggle"><input type="checkbox" id="f-pm" /><span id="f-pm-label">Afternoon session done</span></label>
+            <label class="toggle warn"><input type="checkbox" id="f-joints" /><span>Joints ache (not muscles)</span></label>
+          </div>
+
+          <label class="field">
+            <span class="field-label">Training notes <em>read weights off the plates</em></span>
+            <textarea id="f-notes" rows="3" placeholder="Class: 3 rounds circuit, 2 × 3 min pads. PM: trap bar 4 × 3 @ bar + 50, 2 min rest."></textarea>
+          </label>
+
+          <fieldset class="sunday-only" id="warning-set" hidden>
+            <legend class="field-label">Sunday check — take a light week early if two of these appear</legend>
+            <div class="toggles" id="warning-list"></div>
+          </fieldset>
+
+          <p class="saved mono" id="saved-flag" aria-live="polite"></p>
+          <p class="sync small" id="sync-status" aria-live="polite"></p>
+        </form>
+
+        <div class="log-side">
+          <div class="card report reveal">
+            <div class="card-head"><h3>Daily report</h3>
+              <div class="btn-row">
+                <button class="pill-btn" id="report-copy">Copy</button>
+                <button class="pill-btn ghost" id="report-share" hidden>Share</button>
+              </div>
+            </div>
+            <pre id="report-text" class="report-text"></pre>
+          </div>
+
+          <div class="card reveal">
+            <div class="card-head"><h3>Weigh-in routine</h3><span class="mono muted">Sunday</span></div>
+            <ol class="steps">
+              <li>Toilet.</li>
+              <li>Weigh — same scale, same spot, same clothing.</li>
+              <li>Waist at the navel — shoelace, snug not squeezing, pen mark where it overlaps, measure against a ruler.</li>
+              <li>Write both down.</li>
+              <li>Then eat.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── 03 Progress ───────────── -->
+    <section class="section" id="progress" aria-labelledby="progress-title">
+      <header class="sec-head reveal">
+        <span class="sec-num mono">03</span>
+        <h2 class="sec-title" id="progress-title">Progress</h2>
+        <p class="sec-lede">Weight against the plan corridor built from your three checkpoints. Waist sits on its own chart — it's the number that makes Sunday mean something.</p>
+      </header>
+
+      <div class="tiles reveal" id="stat-tiles"></div>
+
+      <div class="card chart-card reveal">
+        <div class="card-head">
+          <div>
+            <h3>Body weight, kg</h3>
+            <p class="muted small">Shaded band = plan corridor (87.5 kg → checkpoint ranges). Bars = checkpoint targets.</p>
+          </div>
+          <button class="pill-btn ghost" data-table-toggle="weight">Show table</button>
+        </div>
+        <div class="chart" id="chart-weight" role="img" aria-label="Line chart of body weight over Phase 1 against the planned corridor"></div>
+        <div class="chart-table" id="table-weight" hidden></div>
+      </div>
+
+      <div class="progress-grid">
+        <div class="card chart-card reveal">
+          <div class="card-head">
+            <div><h3>Waist at navel, cm</h3><p class="muted small">Smaller waist + flat weight = losing fat, holding muscle.</p></div>
+            <button class="pill-btn ghost" data-table-toggle="waist">Show table</button>
+          </div>
+          <div class="chart" id="chart-waist" role="img" aria-label="Line chart of waist measurement over time"></div>
+          <div class="chart-table" id="table-waist" hidden></div>
+        </div>
+        <div class="card verdict reveal" id="verdict"></div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head">
+          <div><h3>Consistency</h3><p class="muted small">Each day scores five habits: water target, 5 palms, sleep ≥ 7 h, sayur at 2 meals, sessions done.</p></div>
+          <div class="heat-legend" id="heat-legend"></div>
+        </div>
+        <div class="heat" id="heatmap"></div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><div><h3>Main lifts</h3><p class="muted small">Logged from the exercise cards in Today. Add weight only after two fast sessions in a row.</p></div></div>
+        <div class="lifts" id="lifts"></div>
+      </div>
+
+      <div class="card reveal" id="photos-card">
+        <div class="card-head">
+          <div><h3>Progress photos</h3><p class="muted small">Front and side, same light, same spot. Stored only in this browser.</p></div>
+          <div class="btn-row">
+            <label class="pill-btn">Add photo<input type="file" accept="image/*" id="photo-input" hidden /></label>
+            <select id="photo-view" class="select" aria-label="Photo view"><option value="front">Front</option><option value="side">Side</option></select>
+          </div>
+        </div>
+        <div class="photos" id="photos"></div>
+      </div>
+    </section>
+
+    <!-- ───────────── 04 Checkpoints ───────────── -->
+    <section class="section" id="checkpoints" aria-labelledby="cp-title">
+      <header class="sec-head reveal">
+        <span class="sec-num mono">04</span>
+        <h2 class="sec-title" id="cp-title">Checkpoints</h2>
+        <p class="sec-lede">Three Sundays that tell you whether February ends at 80. Milestones unlock as you log.</p>
+      </header>
+      <div class="cp-grid" id="cp-grid"></div>
+
+      <div class="card reveal">
+        <div class="card-head"><h3>Milestones</h3><span class="mono muted" id="ms-count"></span></div>
+        <div class="milestones" id="milestones"></div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><h3>The big picture — 87.5 to 70</h3><span class="mono muted">~30 weeks at 0.5–0.7 kg / week</span></div>
+        <div class="roadmap" id="roadmap"></div>
+      </div>
+    </section>
+
+    <!-- ───────────── 05 Program ───────────── -->
+    <section class="section" id="program" aria-labelledby="program-title">
+      <header class="sec-head reveal">
+        <span class="sec-num mono">05</span>
+        <h2 class="sec-title" id="program-title">Program</h2>
+        <p class="sec-lede">The week, the twelve-week ladder and the rules. If one session has to go, drop Tuesday's or Friday's afternoon. Never Monday or Wednesday — and never the Muay Thai.</p>
+      </header>
+
+      <div class="week-strip reveal" id="week-strip"></div>
+
+      <div class="card reveal">
+        <div class="card-head"><h3>The twelve weeks</h3><span class="mono muted">Light weeks 4, 8, 11 are not optional</span></div>
+        <div class="table-wrap"><table class="ladder" id="ladder"></table></div>
+        <div class="ladder-notes">
+          <div><h4>Adding weight — one rule</h4><p>If every set of a lift moved fast for two sessions in a row, add weight next time. Trap bar +5–10 kg. Push press and row +2–2.5 kg. Everything else +2 kg or more reps. If it slowed down, repeat the weight. Never add weight and sets in the same week.</p></div>
+          <div><h4>Light weeks</h4><p>Half the sets, same weights, no Friday conditioning block, 3 interval rounds, no hard sparring. Calories and protein stay the same. You will feel lazy — that means it is working.</p></div>
+        </div>
+      </div>
+
+      <div class="rules reveal" id="rules"></div>
+
+      <div class="card ramadan reveal" id="ramadan"></div>
+    </section>
+
+    <!-- ───────────── 06 Form & timer ───────────── -->
+    <section class="section" id="form" aria-labelledby="form-title">
+      <header class="sec-head reveal">
+        <span class="sec-num mono">06</span>
+        <h2 class="sec-title" id="form-title">Form &amp; timer</h2>
+        <p class="sec-lede">A demo video for every movement in the plan, plus a round timer for rest, intervals and the Friday circuit. Pin the video you like and it plays right here next time.</p>
+      </header>
+
+      <div class="timer card reveal" id="timer">
+        <div class="timer-dial">
+          <svg viewBox="0 0 200 200" class="timer-svg" aria-hidden="true">
+            <circle cx="100" cy="100" r="88" class="timer-track" />
+            <circle cx="100" cy="100" r="88" class="timer-prog" id="timer-prog" />
+          </svg>
+          <div class="timer-read">
+            <span class="timer-phase mono" id="timer-phase">Ready</span>
+            <span class="timer-time" id="timer-time">0:00</span>
+            <span class="timer-next mono" id="timer-next">Pick a preset</span>
+          </div>
+        </div>
+        <div class="timer-side">
+          <div>
+            <h3>Rest</h3>
+            <div class="chip-row" id="rest-presets"></div>
+          </div>
+          <div>
+            <h3>Sessions <span class="muted mono small" id="timer-week"></span></h3>
+            <div class="chip-row" id="session-presets"></div>
+          </div>
+          <div class="timer-controls">
+            <button class="pill-btn big" id="timer-toggle" disabled>Start</button>
+            <button class="pill-btn ghost" id="timer-skip" disabled>Skip</button>
+            <button class="pill-btn ghost" id="timer-reset" disabled>Reset</button>
+            <label class="toggle small"><input type="checkbox" id="timer-sound" checked /><span>Beep</span></label>
+          </div>
+          <ol class="timer-plan mono" id="timer-plan"></ol>
+        </div>
+      </div>
+
+      <div class="ex-filter reveal" role="tablist" aria-label="Filter exercises" id="ex-filter"></div>
+      <div class="ex-grid" id="ex-grid"></div>
+    </section>
+
+    <!-- ───────────── 07 Food ───────────── -->
+    <section class="section" id="food" aria-labelledby="food-title">
+      <header class="sec-head reveal">
+        <span class="sec-num mono">07</span>
+        <h2 class="sec-title" id="food-title">Food</h2>
+        <p class="sec-lede">Protein never drops — only rice does. When there's a choice: bakar, kukus, rebus.</p>
+        <p class="diet-note"><span class="alert-ico s-warn" aria-hidden="true">!</span>No fruit — banana allergy. Every banana in the plan is swapped for 300 ml UHT milk, the plan's own alternative.</p>
+      </header>
+
+      <div class="targets-row reveal" id="day-targets"></div>
+
+      <div class="food-grid">
+        <div class="card reveal">
+          <div class="card-head"><h3>The five-palm rule</h3><span class="mono muted">5 palms a day</span></div>
+          <div class="palm-table" id="palm-table"></div>
+        </div>
+        <div class="card chart-card reveal">
+          <div class="card-head">
+            <div><h3>Calories per gram of protein</h3><p class="muted small">A good day runs at 13–15. Your worst logged day ran at 23. Orange = good value.</p></div>
+            <button class="pill-btn ghost" data-table-toggle="protein">Show table</button>
+          </div>
+          <div class="chart" id="chart-protein" role="img" aria-label="Bar chart of kcal spent per gram of protein by food"></div>
+          <div class="chart-table" id="table-protein" hidden></div>
+        </div>
+      </div>
+
+      <div class="callouts reveal">
+        <div class="callout"><span class="callout-num">20</span><p><strong>Behind on protein?</strong> Order 20 skewers of grilled sate ayam — about 95 g protein for about 1,000 kcal with rice. The best meal in your rotation.</p></div>
+        <div class="callout"><span class="callout-num">+150</span><p><strong>Fried vs grilled.</strong> The same chicken costs about 150 extra kcal fried and buys no extra protein.</p></div>
+        <div class="callout"><span class="callout-num">2×</span><p><strong>Sayur.</strong> Every vegetable you left last time was a side you had to choose. Order it with the protein, at the counter.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-big" aria-hidden="true">Eat on time. Drink enough. Sleep eight hours.</div>
+    <div class="footer-row">
+      <p class="muted small" id="footer-note"></p>
+      <div class="btn-row">
+        <button class="pill-btn" id="export-btn">Export backup</button>
+        <label class="pill-btn ghost">Import backup<input type="file" accept="application/json" id="import-input" hidden /></label>
+        <a class="pill-btn ghost" id="demo-link" href="?demo">Preview with demo data</a>
+        <button class="pill-btn danger" id="reset-btn">Reset all data</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Video modal -->
+  <dialog class="modal" id="video-modal" aria-labelledby="vm-title">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <h3 id="vm-title">—</h3>
+        <button class="icon-btn" id="vm-close" aria-label="Close">✕</button>
+      </div>
+      <p class="muted" id="vm-cue"></p>
+      <div class="vm-frame" id="vm-frame"></div>
+      <p class="small muted" id="vm-src" style="margin:-6px 0 14px"></p>
+      <div class="vm-actions">
+        <a class="pill-btn" id="vm-search" target="_blank" rel="noopener">Find demo videos on YouTube ↗</a>
+        <form class="vm-pin" id="vm-pin">
+          <label class="sr" for="vm-url">YouTube link to pin</label>
+          <input type="url" id="vm-url" placeholder="Paste a YouTube link to pin it here" />
+          <button class="pill-btn ghost" type="submit">Pin</button>
+          <button class="pill-btn ghost" type="button" id="vm-unpin" hidden>Unpin</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- In-page confirm -->
+  <dialog class="modal ask" id="ask-modal" aria-labelledby="ask-text">
+    <div class="modal-inner">
+      <p id="ask-text" class="ask-text"></p>
+      <div class="btn-row" style="justify-content:flex-end">
+        <button class="pill-btn ghost" type="button" id="ask-cancel">Cancel</button>
+        <button class="pill-btn" type="button" id="ask-ok">OK</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="tooltip" id="tooltip" role="status" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/plan.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/photos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
